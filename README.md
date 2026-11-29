@@ -15,9 +15,11 @@ Minimum required Home Assistant version is: 2026.11.0
   * [Presets](#presets)
 * [Data Updates](#data-updates)
 * [Known Limitations](#known-limitations)
+  <!-- ha-marketplace:exclude-start -->
 * [Downloading](#downloading)
   * [Home Assistant Community Store (HACS)](#home-assistant-community-store-hacs)
   * [Manual download](#manual-download)
+  <!-- ha-marketplace:exclude-end -->
 * [Configuration](#configuration)
 * [Options](#options)
 * [Removal](#removal)
@@ -660,6 +662,7 @@ It is possible to have multiple Yamaha (YNCA) integration instances connecting t
 
 It is also still possible to use other protocols to control the receiver. For example the Yamaha AV Control App will still work at same time as this integration is active.
 
+<!-- ha-marketplace:exclude-start -->
 ## Downloading
 
 ### Home Assistant Community Store (HACS)
@@ -695,6 +698,7 @@ If the button does not work, or you don't want to use it, follow these steps to 
 * Copy the files from the zip into the `config/custom_components/yamaha_ynca` directory
 * **Restart Home Assistant**
 
+<!-- ha-marketplace:exclude-end -->
 ## Configuration
 
 To add the Yamaha (YNCA) integration to your Home Assistant instance use this My button:
