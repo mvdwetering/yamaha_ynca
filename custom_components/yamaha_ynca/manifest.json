@@ -17,7 +17,7 @@
     "ynca"
   ],
   "requirements": [
-    "ynca==6.2.1"
+    "ynca==7.0.0"
   ],
   "version": "0.0.0"
 }

@@ -30,9 +30,7 @@ from .options_flow import OptionsFlowHandler
 STEP_ID_SERIAL = "serial"
 STEP_ID_NETWORK = "network"
 STEP_ID_ADVANCED = "advanced"
-PYSERIAL_URL_HANDLERS_LINK = (
-    "https://pyserial.readthedocs.io/en/latest/url_handlers.html"
-)
+SERIALX_URL_HANDLERS_LINK = "https://puddly.github.io/serialx"
 
 
 def get_serial_url_schema(user_input: dict[str, Any]) -> probatio.Schema:
@@ -134,7 +132,7 @@ class YamahaYncaConfigFlow(ConfigFlow, domain=DOMAIN):
             data_schema=data_schema,
             errors=errors,
             description_placeholders=(
-                {"pyserial_url_handlers_link": PYSERIAL_URL_HANDLERS_LINK}
+                {"serialx_url_handlers_link": SERIALX_URL_HANDLERS_LINK}
                 if step_id == STEP_ID_ADVANCED
                 else None
             ),
@@ -204,7 +202,7 @@ class YamahaYncaConfigFlow(ConfigFlow, domain=DOMAIN):
                     else {}
                 ),
                 description_placeholders={
-                    "pyserial_url_handlers_link": PYSERIAL_URL_HANDLERS_LINK
+                    "serialx_url_handlers_link": SERIALX_URL_HANDLERS_LINK
                 },
             )
 

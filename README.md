@@ -734,10 +734,10 @@ During configuration provide the following information depending on your connect
 **Port**
 : The YNCA port for the receiver. The default is 50000 and rarely needs to be changed.
 
-### PySerial URL handler (advanced)
+### Serialx URL handler (advanced)
 
 **URL Handler**
-: Any [URL handler supported by PySerial](https://pyserial.readthedocs.io/en/latest/url_handlers.html). E.g. `rfc2217://` when using a remote serial terminal server.
+: Any [URL handler supported by serialx](https://puddly.github.io/serialx). E.g. `rfc2217://` when using a remote serial terminal server.
 
 <br/>
 
