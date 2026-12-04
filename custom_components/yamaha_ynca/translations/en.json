@@ -12,7 +12,7 @@
       "serial": {
         "title": "Serial connection",
         "data": {
-          "serial_url": "Serial port e.g. /dev/ttyUSB0"
+          "serial_url": "Serial port"
         }
       },
       "network": {
