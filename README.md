@@ -17,7 +17,7 @@ Minimum required Home Assistant version is: 2026.11.0
 * [Known Limitations](#known-limitations)
   <!-- ha-marketplace:exclude-start -->
 * [Downloading](#downloading)
-  * [Home Assistant Community Store (HACS)](#home-assistant-community-store-hacs)
+  * [Home Assistant Marketplace](#home-assistant-marketplace)
   * [Manual download](#manual-download)
   <!-- ha-marketplace:exclude-end -->
 * [Configuration](#configuration)
@@ -665,29 +665,11 @@ It is also still possible to use other protocols to control the receiver. For ex
 <!-- ha-marketplace:exclude-start -->
 ## Downloading
 
-### Home Assistant Community Store (HACS)
+### Home Assistant Marketplace
 
-_Recommended because you get notified of updates._
+The Marketplace is built into Home Assistant 2026.11 and later. To install this integration, go to **Settings** > **Marketplace**, search for **Yamaha (YNCA)**, and select **Install**. The Marketplace will take you directly to the integration setup flow.
 
-> HACS is a third-party downloader for Home Assistant to easily install and update custom integrations made by the community. See <https://hacs.xyz/> for more details.
-
-You can add the repository to HACS on your Home Assistant instance with the button below
-
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mvdwetering&repository=yamaha_ynca&category=integration)
-
-If the button does not work, or you don't want to use it, follow these steps to add the integration to HACS manually.
-
-<details>
-<summary>Manual HACS configuration steps</summary>
-
-* Go to your Home Assistant instance
-* Open the HACS page
-* Search for "Yamaha (YNCA)" in the HACS search bar
-* Click/tap on the integration to open the integration page
-* Press the Download button to download the integration
-* **Restart Home Assistant**
-
-</details>
+See the [Home Assistant Marketplace documentation](https://www.home-assistant.io/integrations/marketplace/) for more information.
 
 ### Manual download
 
