@@ -5,29 +5,32 @@
         "title": "Select connection method",
         "menu_options": {
           "serial": "Serial connection",
-          "network": "Network connection",
-          "advanced": "Serialx URL handler (advanced)"
+          "network": "Network connection"
         }
       },
       "serial": {
         "title": "Serial connection",
+        "description": "Select a serial port from the selector or manually enter a [URL handler supported by serialx]({serialx_url_handlers_link}), such as `rfc2217://hostname_or_ip`.",
         "data": {
           "serial_url": "Serial port"
         }
       },
       "network": {
         "title": "Network connection",
-        "description": "Input the IP address or hostname of the receiver.\n\nLeave the port at default 50000 unless you have configured a different port on the receiver.",
+        "description": "Input the IP address or hostname of the receiver.",
         "data": {
-          "host": "Receiver IP address or hostname e.g. 192.168.1.123",
-          "port": "YNCA port; default is 50000"
-        }
-      },
-      "advanced": {
-        "title": "Serialx URL handler (advanced)",
-        "description": "Provide any [URL handler as supported by serialx]({serialx_url_handlers_link}).\n\nFor example use `rfc2217://hostname_or_ip` to connect through an rfc2217 compatible server.",
-        "data": {
-          "serial_url": "URL handler"
+          "host": "Receiver IP address or hostname e.g. 192.168.1.123"
+        },
+        "sections": {
+          "network_options": {
+            "name": "Options",
+            "data": {
+              "port": "YNCA port"
+            },
+            "data_description": {
+              "port": "Default is 50000, this rarely needs to be changed."
+            }
+          }
         }
       }
     },
@@ -35,7 +38,6 @@
       "connection_error": "Failed to connect, check settings and make sure this is the _only_ application connecting to the receiver with the YNCA protocol.",
       "connection_failed_serial": "Connection failed, check serial port.",
       "connection_failed_network": "Connection failed, check IP address and port settings and make sure this is the _only_ application connecting to the receiver with the YNCA protocol.",
-      "connection_failed_advanced": "Connection failed, check URL handler format.",
       "unknown": "Unexpected error."
     },
     "abort": {
