@@ -706,7 +706,7 @@ During configuration provide the following information depending on your connect
 ### Serial
 
 **Serial port**
-: Select a serial port from the selector or manually enter a [URL handler supported by serialx]({serialx_url_handlers_link}), such as `rfc2217://hostname_or_ip` for remote serial terminal server .
+: Select a serial port from the selector or manually enter a [URL handler supported by serialx](https://puddly.github.io/serialx), such as `rfc2217://hostname_or_ip` for remote serial terminal server.
 
 ### Network connection
 
