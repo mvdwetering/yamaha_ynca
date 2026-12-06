@@ -706,7 +706,7 @@ During configuration provide the following information depending on your connect
 ### Serial
 
 **Serial port**
-: Serial port device name e.g. /dev/ttyUSB0
+: Select a serial port from the selector or manually enter a [URL handler supported by serialx]({serialx_url_handlers_link}), such as `rfc2217://hostname_or_ip` for remote serial terminal server .
 
 ### Network connection
 
@@ -714,12 +714,7 @@ During configuration provide the following information depending on your connect
 : IP address or hostname of the device e.g. 192.168.1.123
 
 **Port**
-: The YNCA port for the receiver. The default is 50000 and rarely needs to be changed.
-
-### Serialx URL handler (advanced)
-
-**URL Handler**
-: Any [URL handler supported by serialx](https://puddly.github.io/serialx). E.g. `rfc2217://` when using a remote serial terminal server.
+: Under Options, the YNCA port for the receiver can be set if needed. It defaults to 50000 and rarely needs to be changed.
 
 <br/>
 
