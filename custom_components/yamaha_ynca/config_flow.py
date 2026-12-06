@@ -12,6 +12,7 @@ from homeassistant.config_entries import (
     ConfigFlowResult,
 )
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import selector
 import probatio
 
 import ynca
@@ -40,6 +41,17 @@ def get_serial_url_schema(user_input: dict[str, Any]) -> probatio.Schema:
                 CONF_SERIAL_URL,
                 default=user_input.get(CONF_SERIAL_URL, probatio.UNDEFINED),
             ): str
+        }
+    )
+
+
+def get_serial_port_schema(user_input: dict[str, Any]) -> probatio.Schema:
+    return probatio.Schema(
+        {
+            probatio.Required(
+                CONF_SERIAL_URL,
+                default=user_input.get(CONF_SERIAL_URL, probatio.UNDEFINED),
+            ): selector.SerialPortSelector()
         }
     )
 
@@ -149,7 +161,7 @@ class YamahaYncaConfigFlow(ConfigFlow, domain=DOMAIN):
 
             return self.async_show_form(
                 step_id=STEP_ID_SERIAL,
-                data_schema=get_serial_url_schema(
+                data_schema=get_serial_port_schema(
                     {CONF_SERIAL_URL: serial_url}
                     if serial_url and not serial_url.startswith("socket://")
                     else {}
@@ -157,7 +169,7 @@ class YamahaYncaConfigFlow(ConfigFlow, domain=DOMAIN):
             )
 
         return await self.async_try_connect(
-            STEP_ID_SERIAL, get_serial_url_schema(user_input), user_input
+            STEP_ID_SERIAL, get_serial_port_schema(user_input), user_input
         )
 
     async def async_step_network(

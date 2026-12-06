@@ -50,6 +50,11 @@ INPUT_SUBUNITS = [
 ]
 
 
+@pytest.fixture(autouse=True)
+async def mock_usb_component(hass: HomeAssistant) -> None:
+    hass.config.components.add("usb")
+
+
 @pytest.fixture
 def mock_zone() -> Mock:
     return create_mock_zone()
