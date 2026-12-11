@@ -215,6 +215,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: YamahaYncaConfigEntry) -
         except ynca.YncaInitializationFailedException as e:
             msg = f"Could not initialize YNCA receiver {entry.title}"
             raise ConfigEntryNotReady(msg) from e
+        except ConfigEntryNotReady:
+            raise
         except Exception:  # noqa: BLE001
             LOGGER.exception(
                 f"Unexpected exception during initialization of {entry.title}"
