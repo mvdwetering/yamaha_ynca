@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 from unittest.mock import Mock, create_autospec, patch
 
 from homeassistant.config_entries import ConfigEntryState
+from homeassistant.exceptions import ConfigEntryNotReady
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components import yamaha_ynca
@@ -224,6 +225,24 @@ async def test_async_setup_entry_fails_with_initialization_failed_error(
     mock_ynca.initialize.side_effect = ynca.YncaInitializationFailedException(
         "Initialize failed"
     )
+
+    with patch("ynca.YncaApi", return_value=mock_ynca):
+        await hass.config_entries.async_setup(integration.entry.entry_id)
+        await hass.async_block_till_done()
+
+    assert integration.entry.state is ConfigEntryState.SETUP_RETRY
+
+    # Unload to avoid errors about "Lingering timer" which was started to retry setup
+    await hass.config_entries.async_unload(integration.entry.entry_id)
+
+
+async def test_async_setup_entry_fails_with_config_entry_not_ready(
+    hass: HomeAssistant, mock_ynca: Mock
+) -> None:
+    """Test setup retries when ConfigEntryNotReady is raised during initialization."""
+    integration = await setup_integration(hass, mock_ynca, skip_setup=True)
+
+    mock_ynca.initialize.side_effect = ConfigEntryNotReady("ESPHome has not loaded yet")
 
     with patch("ynca.YncaApi", return_value=mock_ynca):
         await hass.config_entries.async_setup(integration.entry.entry_id)
